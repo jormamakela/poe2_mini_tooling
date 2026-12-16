@@ -1,0 +1,2 @@
+[console_scripts]
+poe2_build_helper = poe2_build_helper.cli:main
