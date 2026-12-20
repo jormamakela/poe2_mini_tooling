@@ -52,6 +52,11 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="PATH",
         help="override the libraryfolders.vdf location (default: Steam/Flatpak paths)",
     )
+    parser.add_argument(
+        "--cli",
+        action="store_true",
+        help="Revert to the standard CLI/TUI mode. If omitted, launches the Flet GUI.",
+    )
     return parser
 
 
@@ -80,7 +85,15 @@ def main(argv: Optional[List[str]] = None) -> int:
                 print(target.root)
             return 0
 
-        return run_interactive(libraryTarget)
+        if args.cli:
+            return run_interactive(libraryTarget)
+
+        # Default mode: Flet GUI (roadmap §1.1). Lazy import keeps
+        # --cli / --paths-only fast and headless-friendly.
+        from .ui_flet import launch
+
+        launch(targets=libraryTarget, vdf_path=str(vdf_path))
+        return 0
 
     except VdfError as exc:
         print(str(exc), file=sys.stderr)

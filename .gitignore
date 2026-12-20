@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+vendor/
+venv/
+.venv/
+docs/tasks
+
+# Build & Compiled Outputs
+dist/
+build/
+out/
+*.class
+*.exe
+*.o
+*.so
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Logs & Databases
+*.log
+npm-debug.log*
+*.sqlite
+*.db
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+
+# IDE & Editor Settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# General python pyc
+*.pyc
